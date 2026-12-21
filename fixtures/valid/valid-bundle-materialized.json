@@ -1,0 +1,24 @@
+{
+  "kind": "bitspark.application/1",
+  "facts": [
+    ["repository", "Bitspark/example"],
+    ["commit", "0123456789abcdef0123456789abcdef01234567"]
+  ],
+  "slots": {
+    "runtime": [
+      {
+        "kind": "bitspark.node-package/1",
+        "facts": [["profile", "production"], ["path", "runtime"]],
+        "slots": {
+          "dependency": [
+            {
+              "kind": "bitspark.node-dependency/1",
+              "facts": [["name", "fixture-dependency"], ["version", "1.0.0"]],
+              "slots": {}
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

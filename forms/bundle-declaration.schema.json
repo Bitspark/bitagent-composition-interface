@@ -18,7 +18,10 @@
         "slots": {
           "type": "object",
           "propertyNames": { "type": "string", "minLength": 1 },
-          "additionalProperties": { "$ref": "#/$defs/declaration" }
+          "additionalProperties": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/declaration" }
+          }
         }
       }
     },

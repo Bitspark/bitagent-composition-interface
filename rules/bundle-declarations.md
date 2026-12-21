@@ -2,92 +2,148 @@
 
 The recursive bundle declaration is the agnostic data contract for a
 bundle-producing implementation. A data pack has a versioned `kind`, a set of
-named fact tuples, and a map of named `slots`. Each slot contains another data
-pack with the same shape.
-
-The registry owns dispatch by `kind`. A registered implementation owns the
-meaning and validation of its facts. The generic registry composes every slot
-first and invokes the implementation with the data pack and the resulting slot
-handles. Decomposition uses the same data-pack shape in the reverse direction.
-
-The implementation SPI is:
+named fact tuples, and a map of named ports. Each port contains an ordered list
+of child packs with the same logical shape.
 
 ```ts
 type BundleFact = readonly [name: string, value: JsonValue];
 
-type DataPack = {
+type SlotMap<P> = Readonly<Record<string, readonly P[]>>;
+
+type LogicalPack = {
   kind: string;
   facts: readonly BundleFact[];
-  slots: Readonly<Record<string, DataPack>>;
+  slots: SlotMap<LogicalPack>;
 };
 
-type DataPackContext<T> = {
-  context(): T;
-  newContext(segment: string): DataPackContext<T>;
-};
-
-type DataPackKind<ComposeCapabilities, DecomposeCapabilities = ComposeCapabilities> = {
-  compose(
-    pack: DataPack,
-    context: DataPackContext<ComposeCapabilities>,
-  ): DataPack | Promise<DataPack>;
-  decompose?(
-    pack: DataPack,
-    context: DataPackContext<DecomposeCapabilities>,
-  ): DataPack | Promise<DataPack>;
+type MaterializedPack = {
+  kind: string;
+  facts: readonly BundleFact[];
+  slots: SlotMap<MaterializedPack>;
 };
 ```
 
-`DataPack` is the same logical shape in both directions. Composition receives
-a pack and returns a pack. Decomposition receives a materialized pack and
-returns a pack that describes its recovered structure. Physical storage is a
-registry-owned runtime detail. It is reached through the scoped capability in
-the context and is never part of recipe identity.
+The declaration form is defined by `forms/bundle-declaration.schema.json`.
+The serializable materialized form is defined by
+`forms/bundle-materialized.schema.json`.
 
-`DataPackContext<T>` is the generic scope mechanism. The registry creates a
-context for each registered kind, so parent and child kinds may use different
-capability types. `newContext` preserves the capability type inside one kind's
-scope while changing its relative scope. `T` must expose only scoped operations
-and must not leak an unscoped host handle.
+## Registry and codec responsibilities
 
-For filesystem-backed composition, a kind may supply this capability type:
+The registry owns dispatch by `kind`, child-first traversal, operation scope,
+cycle detection, and recipe reuse. A registered implementation owns the
+meaning of its facts and the rules for each named port. The registry must
+normalize and validate a declaration before starting side-effectful child
+composition.
+
+The phase-specific SPI is:
 
 ```ts
-type MaterializedPackHandle = {
-  readonly kind: string;
-  readonly facts: readonly BundleFact[];
-};
-
-type PackFileOperations = {
-  mkdir(path?: string): Promise<void>;
-  writeFile(path: string, bytes: Uint8Array): Promise<void>;
-  readFile(path: string): Promise<Uint8Array>;
-  list(path?: string): Promise<readonly PackEntry[]>;
-  copy(pack: MaterializedPackHandle, path?: string): Promise<void>;
+type DataPackKind<ComposeContext, DecomposeContext = ComposeContext> = {
+  createComposeContext(scope: ContextScope): ComposeContext;
+  compose(
+    pack: {
+      kind: string;
+      facts: readonly BundleFact[];
+      slots: SlotMap<MaterializedPack>;
+    },
+    context: ComposeContext,
+  ): MaterializedPack | Promise<MaterializedPack>;
+  createDecomposeContext(scope: ContextScope): DecomposeContext;
+  decompose?(
+    pack: {
+      kind: string;
+      facts: readonly BundleFact[];
+      slots: SlotMap<LogicalPack>;
+    },
+    context: DecomposeContext,
+  ): LogicalPack | Promise<LogicalPack>;
 };
 ```
 
-The handle identifies an already composed child. Its physical location remains
-inside registry-owned state and is unavailable to the kind as a host path.
+Contexts are per-kind capabilities. The registry may supply different context
+types to parent and child kinds. A context may be nested to a relative scope,
+but a runtime handle or host path must not enter facts, declarations, or
+materialized packs.
 
-Other kinds may supply Git, archive, process, network, package, or database
-capabilities through the same generic context mechanism. Capabilities that
-affect output must be represented by facts or slots so the recipe address
-remains complete.
+The registry owns one operation scope for each public compose or decompose
+operation. The scope carries cancellation, capability acquisition, and cleanup
+for resources such as temporary directories, transactions, readers, or process
+sessions. Codec context factories may be synchronous plain capability
+factories. The registry closes the operation scope after traversal completes or
+fails.
 
-Facts are a set of `[name, value]` statements. Consumers must reject duplicate
+## Port schema and canonical form
+
+The generic slot shape permits zero, one, or many children. Each kind declares
+the rules for its ports:
+
+```ts
+type PortOrder = 'ordered' | 'set' | 'multiset';
+
+type IdentityRule =
+  | { kind: 'fact'; name: string }
+  | { kind: 'digest' };
+
+type SlotRule = {
+  min: number;
+  max: number | 'many';
+  order: PortOrder;
+  identity?: IdentityRule;
+};
+```
+
+Declared optional ports omitted by input normalize to `[]`. The canonical
+serializer emits declared ports with empty arrays. Unknown ports are rejected
+unless the kind explicitly declares an extension port. Required ports with no
+children fail cardinality validation.
+
+Ordered ports preserve child order. Set ports sort by a declared stable
+identity and reject duplicate identities. Multiset ports sort canonically while
+preserving multiplicity. A set-like port must declare an identity fact or an
+explicit digest identity. The registry hashes only the normalized form.
+
+Facts are a set of `[name, value]` statements. Consumers reject duplicate
 statement names and canonicalize statement order before calculating a recipe
-address.
-Slot names are non-empty strings, are part of the declaration, and must be
-canonicalized by UTF-16 name order. Physical placement is session-local and
-never participates in a recipe address. A kind that uses a slot name in a
-capability path applies its own path-safety rules.
+address. Port names are canonicalized by UTF-16 code-unit order. The recipe
+address includes the kind, canonical facts, every port name, and every child
+recipe address in its canonical order.
 
-A recipe address includes the declaration kind, canonical facts, and each slot
-name with the child recipe address. A kind is versioned and must change when
-its implementation or output contract changes. Every output-affecting input
-belongs in facts or in a nested slot declaration.
+## Materialization and references
 
+`MaterializedPack` is a serializable recursive result. It is suitable for
+hashing, persistence, transfer, and offline decomposition. A physical output
+directory, open file, reader, or writer is a runtime capability supplied by a
+context or operation scope.
+
+External artifacts may carry a serializable reference in facts or use an
+explicit versioned reference pack kind:
+
+```ts
+{
+  kind: 'bitspark.artifact.ref/1',
+  facts: [
+    ['uri', 's3://bucket/object'],
+    ['digest', 'sha256:...']
+  ],
+  slots: {}
+}
+```
+
+The base wire model is tree-shaped. Shared subtrees, cross-pack links, and
+cycles require an explicit reference kind with its own resolver and identity
+rules. They do not appear as opaque host objects in a slot array.
+
+## Edge metadata
+
+The base slot type contains child packs only. Relationship facts are modeled as
+an explicit edge or relationship pack when a kind needs mount paths, dependency
+scope, priority, aliases, or conditional inclusion. A future version may add a
+versioned entry-slot contract if relationship metadata becomes pervasive.
+
+## Addressing and reuse
+
+A kind is versioned and changes when its implementation or output contract
+changes. Every output-affecting input belongs in facts or a nested declaration.
 The registry may reuse a completed recipe directory and an in-flight build.
 Finding the same recipe on the current ancestor path is a cycle and must fail.
 The same recipe may appear in separate branches. Failed or incomplete outputs
