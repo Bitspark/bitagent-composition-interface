@@ -1,68 +1,79 @@
 # Recursive bundle declarations
 
-The recursive bundle declaration is the agnostic contract for a
-bundle-producing implementation. A declaration has a versioned `kind`, a set
-of named fact tuples, and a map of named `slots`. Each slot contains another
-declaration with the same shape.
+The recursive bundle declaration is the agnostic data contract for a
+bundle-producing implementation. A data pack has a versioned `kind`, a set of
+named fact tuples, and a map of named `slots`. Each slot contains another data
+pack with the same shape.
 
 The registry owns dispatch by `kind`. A registered implementation owns the
-meaning and validation of its declaration facts. The generic registry
-materializes every slot first and invokes the implementation with the facts and
-the resulting slot handles.
+meaning and validation of its facts. The generic registry composes every slot
+first and invokes the implementation with the data pack and the resulting slot
+handles. Decomposition uses the same data-pack shape in the reverse direction.
 
 The implementation SPI is:
 
 ```ts
 type BundleFact = readonly [name: string, value: JsonValue];
 
-type Bundle = {
-  path: string;
+type DataPack = {
+  kind: string;
   facts: readonly BundleFact[];
+  slots: Readonly<Record<string, DataPack>>;
 };
 
-type BundleMaterialization = {
-  path?: string;
-  facts: readonly BundleFact[];
+type DataPackContext<T> = {
+  context(): T;
+  newContext(segment: string): DataPackContext<T>;
 };
 
-type BundleContext = {
-  output: {
-    mkdir(relativePath?: string): Promise<void>;
-    writeFile(relativePath: string, bytes: Uint8Array): Promise<void>;
-    readFile(relativePath: string): Promise<Uint8Array>;
-    setExecutable(relativePath: string, executable: boolean): Promise<void>;
-    copy(bundle: Bundle, relativePath?: string): Promise<void>;
-    newContext(relativePath?: string): BundleContext['output'];
-  };
-};
-
-type BundleMaterializer = {
-  materialize(
-    facts: readonly BundleFact[],
-    slots: Readonly<Record<string, Bundle>>,
-    context: BundleContext,
-  ): BundleMaterialization | Promise<BundleMaterialization>;
+type DataPackKind<ComposeCapabilities, DecomposeCapabilities = ComposeCapabilities> = {
+  compose(
+    pack: DataPack,
+    context: DataPackContext<ComposeCapabilities>,
+  ): DataPack | Promise<DataPack>;
+  decompose?(
+    pack: DataPack,
+    context: DataPackContext<DecomposeCapabilities>,
+  ): DataPack | Promise<DataPack>;
 };
 ```
 
-The registry fills the returned bundle path with its session-local recipe
-directory. A materializer may omit `BundleMaterialization.path` because it
-writes through the scoped output capability. Returned materialization facts
-describe the produced directory and are available to the parent through its
-slot bundle.
-Neither returned field participates in the recipe address. The materializer
-uses the registry-owned context as its only side-effect boundary. Its output
-capability is scoped to the current bundle and can create a child scope with
-`newContext`. Capabilities that affect output must be represented by
-declaration facts or slots so the recipe address remains complete.
+`DataPack` is the same logical shape in both directions. Composition receives
+a pack and returns a pack. Decomposition receives a materialized pack and
+returns a pack that describes its recovered structure. Physical storage is a
+registry-owned runtime detail. It is reached through the scoped capability in
+the context and is never part of recipe identity.
+
+`DataPackContext<T>` is the generic scope mechanism. The registry creates a
+context for each registered kind, so parent and child kinds may use different
+capability types. `newContext` preserves the capability type inside one kind's
+scope while changing its relative scope. `T` must expose only scoped operations
+and must not leak an unscoped host handle.
+
+For filesystem-backed composition, a kind may supply this capability type:
+
+```ts
+type PackFileOperations = {
+  mkdir(path?: string): Promise<void>;
+  writeFile(path: string, bytes: Uint8Array): Promise<void>;
+  readFile(path: string): Promise<Uint8Array>;
+  list(path?: string): Promise<readonly PackEntry[]>;
+  copy(pack: DataPack, path?: string): Promise<void>;
+};
+```
+
+Other kinds may supply Git, archive, process, network, package, or database
+capabilities through the same generic context mechanism. Capabilities that
+affect output must be represented by facts or slots so the recipe address
+remains complete.
 
 Facts are a set of `[name, value]` statements. Consumers must reject duplicate
 statement names and canonicalize statement order before calculating a recipe
 address.
 Slot names are non-empty strings, are part of the declaration, and must be
-canonicalized by UTF-16 name order. The path of a materialized directory is
-session-local and never participates in a recipe address. A materializer that
-uses a slot name in a filesystem path applies its own path-safety rules.
+canonicalized by UTF-16 name order. Physical placement is session-local and
+never participates in a recipe address. A kind that uses a slot name in a
+capability path applies its own path-safety rules.
 
 A recipe address includes the declaration kind, canonical facts, and each slot
 name with the child recipe address. A kind is versioned and must change when

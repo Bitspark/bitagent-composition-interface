@@ -30,11 +30,11 @@ The five original composition forms retain their canonical field meanings and
 checksums when they move here. Their schemas are in `forms/`. Consumers prove
 their implementations against the fixtures under `fixtures/`.
 
-The recursive declaration is the registry input. Each declaration contains a
+The recursive declaration is the logical data-pack input. Each pack contains a
 versioned `kind`, a set of named fact tuples, and named `slots` whose values are
-declarations of the same shape. A registry resolves slots recursively, then
-invokes the implementation registered for the kind with the facts and
-materialized slot directories. See
+packs of the same shape. A registry resolves slots recursively, then invokes
+the registered kind's `compose` operation with a per-kind scoped context. The
+same operation family can provide `decompose` for the reverse direction. See
 `rules/bundle-declarations.md` for recipe addressing and cycle semantics.
 
 ## Ownership and use
