@@ -14,11 +14,6 @@
     "entrypoints": {
       "type": "array",
       "items": { "$ref": "#/$defs/entrypoint" }
-    },
-    "children": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/child" },
-      "uniqueItems": true
     }
   },
   "$defs": {
@@ -32,21 +27,6 @@
         "name": { "type": "string", "minLength": 1 },
         "path": { "$ref": "#/$defs/safePath" },
         "component": { "type": "string", "minLength": 1 }
-      }
-    },
-    "child": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["pickId", "root", "compositionId", "bundleId", "bundleDigest", "lockDigest", "manifestDigest", "entrypoint"],
-      "properties": {
-        "pickId": { "type": "string", "minLength": 1 },
-        "root": { "$ref": "#/$defs/safePath" },
-        "compositionId": { "type": "string", "minLength": 1 },
-        "bundleId": { "type": "string", "minLength": 1 },
-        "bundleDigest": { "$ref": "#/$defs/digest" },
-        "lockDigest": { "$ref": "#/$defs/digest" },
-        "manifestDigest": { "$ref": "#/$defs/digest" },
-        "entrypoint": { "type": "string", "minLength": 1 }
       }
     }
   }

@@ -22,7 +22,7 @@
       "required": ["pickId", "root"],
       "properties": {
         "pickId": { "type": "string", "minLength": 1 },
-        "root": { "type": "string", "minLength": 1, "pattern": "^(?:[A-Za-z]:[\\\\/]|/).+", "description": "Absolute directory for Git picks or absolute artifact file for artifact picks." }
+        "root": { "type": "string", "minLength": 1, "pattern": "^(?:[A-Za-z]:[\\\\/]|/).+" }
       }
     }
   }

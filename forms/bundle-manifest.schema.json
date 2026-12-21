@@ -9,7 +9,6 @@
     "family": { "type": "string", "minLength": 1 }, "product": { "type": "string", "minLength": 1 }, "lockDigest": { "$ref": "#/$defs/digest" },
     "tool": { "$ref": "#/$defs/tool" }, "mode": { "enum": ["runtime", "source", "runtime-and-source"] }, "components": { "type": "array", "items": { "$ref": "#/$defs/component" } },
     "files": { "type": "array", "items": { "$ref": "#/$defs/file" } }, "entrypoints": { "type": "array", "items": { "$ref": "#/$defs/entrypoint" } },
-    "children": { "type": "array", "items": { "$ref": "#/$defs/child" }, "uniqueItems": true },
     "reproducibility": { "$ref": "#/$defs/reproducibility" }
   },
   "$defs": {
@@ -30,20 +29,6 @@
     "entrypoint": {
       "type": "object", "additionalProperties": false, "required": ["name", "path", "component"],
       "properties": { "name": { "type": "string", "minLength": 1 }, "path": { "type": "string", "minLength": 1 }, "component": { "type": "string", "minLength": 1 } }
-    },
-    "child": {
-      "type": "object", "additionalProperties": false,
-      "required": ["pickId", "root", "compositionId", "bundleId", "bundleDigest", "lockDigest", "manifestDigest", "entrypoint"],
-      "properties": {
-        "pickId": { "type": "string", "minLength": 1 },
-        "root": { "type": "string", "minLength": 1 },
-        "compositionId": { "type": "string", "minLength": 1 },
-        "bundleId": { "type": "string", "minLength": 1 },
-        "bundleDigest": { "$ref": "#/$defs/digest" },
-        "lockDigest": { "$ref": "#/$defs/digest" },
-        "manifestDigest": { "$ref": "#/$defs/digest" },
-        "entrypoint": { "type": "string", "minLength": 1 }
-      }
     },
     "reproducibility": {
       "type": "object", "additionalProperties": false, "required": ["deterministicArchive", "sourceDateEpoch", "environmentPinned", "limitations"],

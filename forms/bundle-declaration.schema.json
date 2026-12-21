@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bitspark/bitagent-composition-interface/blob/main/forms/bundle-declaration.schema.json",
+  "title": "Bitspark recursive bundle declaration v1",
+  "$ref": "#/$defs/declaration",
+  "$defs": {
+    "declaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["form", "kind", "facts", "slots"],
+      "properties": {
+        "form": { "const": "bitspark.bundle-declaration/v1" },
+        "kind": { "type": "string", "minLength": 1 },
+        "facts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/statement" },
+          "uniqueItems": true
+        },
+        "slots": {
+          "type": "object",
+          "propertyNames": { "type": "string", "minLength": 1 },
+          "additionalProperties": { "$ref": "#/$defs/declaration" }
+        }
+      }
+    },
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "value": {}
+      }
+    }
+  }
+}
