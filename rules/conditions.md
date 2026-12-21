@@ -40,3 +40,10 @@ The target declaration does not choose a commit. The composition lock owns that
 identity. A source entry therefore describes the dependency and its handoff
 boundary, while the lock supplies the selected revision and the runner supplies
 the checkout path.
+
+A verified-bundle proof carries the bundle, lock, manifest, and archive digests
+and its declared entrypoints. It does not duplicate the component catalogue.
+Consumers that use component folder, repository, or commit identity read those
+fields from the extracted root `manifest.json` only after verifying that the
+manifest's canonical digest equals the proof's `manifestDigest`. The proof and
+the manifest therefore form one identity boundary for every component.
