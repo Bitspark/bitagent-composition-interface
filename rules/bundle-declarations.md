@@ -18,18 +18,40 @@ type Bundle = {
   facts: readonly BundleFact[];
 };
 
+type BundleMaterialization = {
+  path?: string;
+  facts: readonly BundleFact[];
+};
+
+type BundleContext = {
+  output: {
+    mkdir(relativePath?: string): Promise<void>;
+    writeFile(relativePath: string, bytes: Uint8Array): Promise<void>;
+    readFile(relativePath: string): Promise<Uint8Array>;
+    setExecutable(relativePath: string, executable: boolean): Promise<void>;
+    copy(bundle: Bundle, relativePath?: string): Promise<void>;
+    newContext(relativePath?: string): BundleContext['output'];
+  };
+};
+
 type BundleMaterializer = {
   materialize(
     facts: readonly BundleFact[],
     slots: Readonly<Record<string, Bundle>>,
-  ): Bundle | Promise<Bundle>;
+    context: BundleContext,
+  ): BundleMaterialization | Promise<BundleMaterialization>;
 };
 ```
 
-The returned path is session-local. Returned materialization facts describe the
-produced directory and are available to the parent through its slot handle.
-Neither returned field participates in the recipe address. A generic context is
-not part of this SPI. Capabilities that affect output must be represented by
+The registry fills the returned bundle path with its session-local recipe
+directory. A materializer may omit `BundleMaterialization.path` because it
+writes through the scoped output capability. Returned materialization facts
+describe the produced directory and are available to the parent through its
+slot bundle.
+Neither returned field participates in the recipe address. The materializer
+uses the registry-owned context as its only side-effect boundary. Its output
+capability is scoped to the current bundle and can create a child scope with
+`newContext`. Capabilities that affect output must be represented by
 declaration facts or slots so the recipe address remains complete.
 
 Facts are a set of named statements. Consumers must reject duplicate statement
