@@ -25,6 +25,8 @@ reachable addresses, or secret uses. Secret values never appear in this form.
 - `bitspark.repository-targets/v1`
 - `bitspark.machine-facts/v1`
 - `bitspark.machine-fact-values/v1`
+- `bitspark.bundle-declaration/1`
+- `bitspark.bundle-materialized/1`
 
 The five original composition forms retain their canonical field meanings and
 checksums when they move here. Their schemas are in `forms/`. Consumers prove
@@ -32,10 +34,13 @@ their implementations against the fixtures under `fixtures/`.
 
 The recursive declaration is the logical data-pack input. Each pack contains a
 versioned `kind`, a set of named fact tuples, and named `slots` whose values are
-packs of the same shape. A registry resolves slots recursively, then invokes
-the registered kind's `compose` operation with a per-kind scoped context. The
-same operation family can provide `decompose` for the reverse direction. See
-`rules/bundle-declarations.md` for recipe addressing and cycle semantics.
+packs of the same shape grouped into ordered arrays. A registry resolves every
+child recursively, then invokes the registered kind's `compose` operation with
+a per-kind scoped context. The same operation family can provide `decompose`
+for the reverse direction. The materialized pack is recursive and serializable.
+Physical handles remain runtime capabilities in the context or operation scope.
+See `rules/bundle-declarations.md` for recipe addressing, normalization, and
+cycle semantics.
 
 ## Ownership and use
 

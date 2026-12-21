@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bitspark/bitagent-composition-interface/blob/main/forms/bundle-materialized.schema.json",
+  "title": "Bitspark recursive materialized bundle pack",
+  "$ref": "#/$defs/pack",
+  "$defs": {
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "facts", "slots"],
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "facts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/statement" },
+          "uniqueItems": true
+        },
+        "slots": {
+          "type": "object",
+          "propertyNames": { "type": "string", "minLength": 1 },
+          "additionalProperties": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/pack" }
+          }
+        }
+      }
+    },
+    "statement": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "string", "minLength": 1 },
+        {}
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}
