@@ -27,6 +27,7 @@ reachable addresses, or secret uses. Secret values never appear in this form.
 - `bitspark.machine-fact-values/v1`
 - `bitspark.bundle-declaration/1`
 - `bitspark.bundle-materialized/1`
+- `bitspark.bundle-kind-contract/1`
 
 The five original composition forms retain their canonical field meanings and
 checksums when they move here. Their schemas are in `forms/`. Consumers prove
@@ -41,6 +42,11 @@ for the reverse direction. The materialized pack is recursive and serializable.
 Physical handles remain runtime capabilities in the context or operation scope.
 See `rules/bundle-declarations.md` for recipe addressing, normalization, and
 cycle semantics.
+
+`bitspark.bundle-kind-contract/1` describes the registered kind's logical and
+materialized phases. It keeps port cardinality, ordering, identity, expected
+child kinds, unknown-port handling, and slot-name normalization in a versioned
+data contract without placing runtime contexts or host paths on the wire.
 
 ## Ownership and use
 

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bitspark/bitagent-composition-interface/blob/main/forms/bundle-kind-contract.schema.json",
+  "title": "Bitspark bundle kind contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["form", "kind", "logical", "materialized"],
+  "properties": {
+    "form": { "const": "bitspark.bundle-kind-contract/1" },
+    "kind": { "type": "string", "minLength": 1 },
+    "logical": { "$ref": "#/$defs/phase" },
+    "materialized": { "$ref": "#/$defs/phase" }
+  },
+  "$defs": {
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unknownPorts", "ports"],
+      "properties": {
+        "unknownPorts": { "enum": ["reject", "allow"] },
+        "ports": {
+          "type": "object",
+          "propertyNames": { "type": "string", "minLength": 1 },
+          "additionalProperties": { "$ref": "#/$defs/port" }
+        },
+        "unknownPortRule": { "$ref": "#/$defs/port" },
+        "slotNameNormalization": { "$ref": "#/$defs/normalization" }
+      }
+    },
+    "port": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max", "ordering"],
+      "properties": {
+        "min": { "type": "integer", "minimum": 0 },
+        "max": {
+          "anyOf": [
+            { "const": "many" },
+            { "type": "integer", "minimum": 0 }
+          ]
+        },
+        "ordering": { "enum": ["ordered", "set", "multiset"] },
+        "identity": { "$ref": "#/$defs/identity" },
+        "expectedKinds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["ordering"],
+            "properties": { "ordering": { "enum": ["set", "multiset"] } }
+          },
+          "then": { "required": ["identity"] }
+        }
+      ]
+    },
+    "identity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "name"],
+          "properties": {
+            "kind": { "const": "fact" },
+            "name": { "type": "string", "minLength": 1 },
+            "normalize": { "$ref": "#/$defs/normalization" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "digest" } }
+        }
+      ]
+    },
+    "normalization": {
+      "enum": ["none", "path", "string", "package", "digest", "lowercase"]
+    }
+  }
+}

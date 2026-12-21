@@ -38,8 +38,38 @@ composition.
 The phase-specific SPI is:
 
 ```ts
-type DataPackKind<ComposeContext, DecomposeContext = ComposeContext> = {
-  createComposeContext(scope: ContextScope): ComposeContext;
+type DataPackContract = {
+  form: 'bitspark.bundle-kind-contract/1';
+  kind: string;
+  logical: PhaseContract;
+  materialized: PhaseContract;
+};
+
+type PhaseContract = {
+  unknownPorts: 'reject' | 'allow';
+  ports: Readonly<Record<string, PortContract>>;
+  unknownPortRule?: PortContract;
+  slotNameNormalization?: 'none' | 'path' | 'string' | 'package' | 'digest' | 'lowercase';
+};
+
+type PortContract = {
+  min: number;
+  max: number | 'many';
+  ordering: 'ordered' | 'set' | 'multiset';
+  identity?:
+    | { kind: 'fact'; name: string; normalize?: 'none' | 'path' | 'string' | 'package' | 'digest' | 'lowercase' }
+    | { kind: 'digest' };
+  expectedKinds?: readonly string[];
+};
+
+type NodeMetadata = {
+  operation: 'compose' | 'decompose';
+  path: readonly (string | number)[];
+  signal: AbortSignal;
+};
+
+type DataPackCodec<ComposeContext, DecomposeContext = ComposeContext> = {
+  createComposeContext(scope: ContextScope, meta: NodeMetadata): ComposeContext;
   compose(
     pack: {
       kind: string;
@@ -47,18 +77,26 @@ type DataPackKind<ComposeContext, DecomposeContext = ComposeContext> = {
       slots: SlotMap<MaterializedPack>;
     },
     context: ComposeContext,
+    meta: NodeMetadata,
   ): MaterializedPack | Promise<MaterializedPack>;
-  createDecomposeContext(scope: ContextScope): DecomposeContext;
-  decompose?(
+  createDecomposeContext(scope: ContextScope, meta: NodeMetadata): DecomposeContext;
+  decompose(
     pack: {
       kind: string;
       facts: readonly BundleFact[];
       slots: SlotMap<LogicalPack>;
     },
     context: DecomposeContext,
+    meta: NodeMetadata,
   ): LogicalPack | Promise<LogicalPack>;
 };
 ```
+
+The logical and materialized phases may use different port contracts. This
+allows a compiler or archive provider to transform a child graph while still
+requiring every returned slot to satisfy the materialized contract. A provider
+that must preserve provenance edges can state that as its own materialized
+contract rule rather than imposing it on every kind.
 
 Contexts are per-kind capabilities. The registry may supply different context
 types to parent and child kinds. A context may be nested to a relative scope,
@@ -75,7 +113,7 @@ fails.
 ## Port schema and canonical form
 
 The generic slot shape permits zero, one, or many children. Each kind declares
-the rules for its ports:
+the rules for its ports in `forms/bundle-kind-contract.schema.json`:
 
 ```ts
 type PortOrder = 'ordered' | 'set' | 'multiset';
@@ -87,15 +125,17 @@ type IdentityRule =
 type SlotRule = {
   min: number;
   max: number | 'many';
-  order: PortOrder;
+  ordering: PortOrder;
   identity?: IdentityRule;
+  expectedKinds?: readonly string[];
 };
 ```
 
 Declared optional ports omitted by input normalize to `[]`. The canonical
 serializer emits declared ports with empty arrays. Unknown ports are rejected
-unless the kind explicitly declares an extension port. Required ports with no
-children fail cardinality validation.
+unless the phase allows them and supplies `unknownPortRule`. Required ports with
+no children fail cardinality validation. Slot names may be normalized only when
+the phase contract declares a `slotNameNormalization` rule.
 
 Ordered ports preserve child order. Set ports sort by a declared stable
 identity and reject duplicate identities. Multiset ports sort canonically while
