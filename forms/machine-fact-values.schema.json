@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bitspark/bitagent-composition-interface/blob/main/forms/machine-fact-values.schema.json",
+  "title": "Bitspark machine fact values v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["form", "facts"],
+  "properties": {
+    "form": { "const": "bitspark.machine-fact-values/v1" },
+    "facts": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
+  }
+}

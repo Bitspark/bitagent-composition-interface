@@ -1,0 +1,8 @@
+{
+  "form": "bitspark.machine-fact-values/v1",
+  "facts": {
+    "os": "linux",
+    "architecture": "x64",
+    "node": "24.21.0"
+  }
+}

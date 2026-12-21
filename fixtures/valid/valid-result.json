@@ -15,9 +15,12 @@
   "components": [],
   "diagnostics": [],
   "environment": {
-    "os": "fixture",
-    "architecture": "x64",
-    "packageManagers": {}
+    "form": "bitspark.machine-fact-values/v1",
+    "facts": {
+      "os": "fixture",
+      "architecture": "x64",
+      "node": "24.21.0"
+    }
   },
   "limitations": []
 }

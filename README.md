@@ -18,6 +18,7 @@ implement or consume these forms, but this repository depends on none of them.
 - `bitspark.repository-role/v1`
 - `bitspark.repository-targets/v1`
 - `bitspark.machine-facts/v1`
+- `bitspark.machine-fact-values/v1`
 
 The five original composition forms retain their canonical field meanings and
 checksums when they move here. Their schemas are in `forms/`. Consumers prove
@@ -36,6 +37,8 @@ role documents necessarily name the interfaces a repository serves or uses.
 
 ## Local inspection
 
-The repository intentionally has no build or install step. A consumer should
-validate `fixtures/valid/` and reject the cases described by `fixtures/expect.json`
-using the schemas in `forms/`.
+The repository intentionally has no build, install, or executable target. A
+consumer validates `fixtures/valid/` and rejects the cases described by
+`fixtures/expect.json` using the schemas in `forms/`. The composition tool has
+the executable contract-fixture target because validation is an implementation
+responsibility and this repository remains data-only.

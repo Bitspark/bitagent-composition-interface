@@ -10,5 +10,5 @@
     "./fixtures/invalid/*": "./fixtures/invalid/*",
     "./rules/*": "./rules/*"
   },
-  "files": ["forms", "fixtures", "rules", "repository-role.json", ".bitagent/targets.json", "README.md"]
+  "files": ["forms", "fixtures", "rules", "repository-role.json", "README.md"]
 }

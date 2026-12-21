@@ -21,7 +21,7 @@
       "properties": {
         "name": { "type": "string", "minLength": 1 },
         "meaning": { "type": "string", "minLength": 1 },
-        "readAs": { "type": "string", "minLength": 1 }
+        "readAs": { "enum": ["text", "dot-separated numeric version"] }
       }
     }
   }
