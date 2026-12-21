@@ -192,3 +192,20 @@ The registry may reuse a completed recipe directory and an in-flight build.
 Finding the same recipe on the current ancestor path is a cycle and must fail.
 The same recipe may appear in separate branches. Failed or incomplete outputs
 are not reusable results.
+
+## Generic archive manifest
+
+The optional offline representation uses the versioned
+`bitspark.bundle-archive/1` manifest in
+`forms/bundle-archive.schema.json`. Its `format` is `zip`, its `root` is
+`bundle/`, and its `declaration` descriptor identifies the canonical
+`bundle-declaration.json` entry. `files` contains descriptors for the
+materialized entries below that root. Each descriptor records its path, byte
+length, SHA-256 digest, entry type, executable bit, and a relative link target
+for symlinks.
+
+The v1 policy uses stored ZIP entries and deterministic timestamps. Consumers
+must additionally check descriptor ordering, duplicate paths, entry-to-
+descriptor equality, canonical JSON bytes, and the recipe digest relation to
+the declaration. Those cross-field checks are implementation responsibilities
+because they cannot be expressed by the shared JSON Schema alone.

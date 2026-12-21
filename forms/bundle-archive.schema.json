@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bitspark/bitagent-composition-interface/blob/main/forms/bundle-archive.schema.json",
+  "title": "Bitspark generic bundle archive manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["form", "format", "root", "declaration", "recipeHash", "files", "policy"],
+  "properties": {
+    "form": { "const": "bitspark.bundle-archive/1" },
+    "format": { "const": "zip" },
+    "root": { "const": "bundle/" },
+    "declaration": { "$ref": "#/$defs/declaration" },
+    "recipeHash": { "$ref": "#/$defs/digest" },
+    "files": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/file" },
+      "uniqueItems": true
+    },
+    "policy": { "$ref": "#/$defs/policy" }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//).+$"
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\).+$"
+    },
+    "descriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "size", "sha256", "type", "executable"],
+      "properties": {
+        "path": { "$ref": "#/$defs/path" },
+        "size": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/digest" },
+        "type": { "enum": ["file", "symlink"] },
+        "executable": { "type": "boolean" },
+        "target": { "$ref": "#/$defs/target" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["type"],
+            "properties": { "type": { "const": "symlink" } }
+          },
+          "then": { "required": ["target"] }
+        },
+        {
+          "if": {
+            "required": ["type"],
+            "properties": { "type": { "const": "file" } }
+          },
+          "then": { "not": { "required": ["target"] } }
+        }
+      ]
+    },
+    "declaration": {
+      "allOf": [
+        { "$ref": "#/$defs/descriptor" },
+        {
+          "properties": {
+            "path": { "const": "bundle-declaration.json" },
+            "type": { "const": "file" },
+            "executable": { "const": false }
+          }
+        }
+      ]
+    },
+    "file": {
+      "allOf": [
+        { "$ref": "#/$defs/descriptor" },
+        {
+          "properties": {
+            "path": { "pattern": "^bundle/.+" }
+          }
+        }
+      ]
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["compression", "deterministic", "sourceDateEpoch"],
+      "properties": {
+        "compression": { "const": "store" },
+        "deterministic": { "const": true },
+        "sourceDateEpoch": { "type": "number" }
+      }
+    }
+  }
+}

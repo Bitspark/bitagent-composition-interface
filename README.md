@@ -28,6 +28,7 @@ reachable addresses, or secret uses. Secret values never appear in this form.
 - `bitspark.bundle-declaration/1`
 - `bitspark.bundle-materialized/1`
 - `bitspark.bundle-kind-contract/1`
+- `bitspark.bundle-archive/1`
 
 The five original composition forms retain their canonical field meanings and
 checksums when they move here. Their schemas are in `forms/`. Consumers prove
@@ -49,6 +50,13 @@ child kinds, unknown-port handling, and slot-name normalization in a versioned
 data contract without placing runtime contexts or host paths on the wire. Its
 optional `materializedSlots` field states whether composition preserves the
 child graph or transforms it under the materialized phase contract.
+
+`bitspark.bundle-archive/1` describes the deterministic generic ZIP manifest
+used when a materialized bundle is published as an offline archive. It names
+the declaration and bundle roots, records the recipe digest and every archive
+entry digest, and fixes the v1 policy to stored entries with a deterministic
+timestamp. Archive readers must still enforce canonical ordering and the
+cross-field checks that JSON Schema cannot express.
 
 ## Ownership and use
 
