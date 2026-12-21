@@ -1,0 +1,11 @@
+{
+  "form": "bitspark.repository-targets/v1",
+  "sources": [],
+  "targets": {
+    "test": {
+      "purpose": "test",
+      "commands": { "any": ["node", "--version"] },
+      "requires": { "needs": [{ "unknown": "value" }] }
+    }
+  }
+}

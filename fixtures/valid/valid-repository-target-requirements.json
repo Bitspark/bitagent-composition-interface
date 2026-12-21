@@ -1,0 +1,34 @@
+{
+  "form": "bitspark.repository-targets/v1",
+  "sources": [],
+  "targets": {
+    "build": {
+      "purpose": "build",
+      "args": true,
+      "argsRequired": true,
+      "commands": {
+        "any": ["node", "build.mjs"]
+      },
+      "requires": {
+        "facts": [{ "name": "node", "atLeast": "24.21.0" }],
+        "secrets": [
+          {
+            "use": "packages",
+            "command": 0,
+            "tool": "npm",
+            "reach": "npm.pkg.github.com:443"
+          }
+        ],
+        "needs": [
+          { "program": "node" },
+          {
+            "repository": "https://github.com/Bitspark/example",
+            "commit": "0123456789abcdef0123456789abcdef01234567"
+          },
+          { "address": "registry.npmjs.org:443" },
+          { "secret": "packages" }
+        ]
+      }
+    }
+  }
+}

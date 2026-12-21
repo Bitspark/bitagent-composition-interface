@@ -6,6 +6,12 @@ materialization. It contains data only. Schemas, fixtures, and rules live here.
 The composition tool, provider runtime, runner, and SQL lab repositories may
 implement or consume these forms, but this repository depends on none of them.
 
+Repository targets include caller argument declarations (`args` and
+`argsRequired`) and structured pre-execution requirements. The `requires`
+object can contain machine facts, secret handoffs (`use`, command index, tool,
+and network reach), and typed needs for programs, pinned repositories,
+reachable addresses, or secret uses. Secret values never appear in this form.
+
 ## Forms
 
 - `bitagent.composition.lock/1`

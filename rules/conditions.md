@@ -15,6 +15,19 @@ A repository target may be a composed target with `children`, an executable
 target with `commands`, or both. A target must provide at least one of those
 two execution descriptions.
 
+`args` declares that a target accepts arguments from its caller. `argsRequired`
+declares that those arguments are required, and therefore implies `args: true`.
+Runners omit a target with `argsRequired` when they cannot supply its arguments.
+
+The `requires` object describes everything a target needs before execution.
+`facts` are machine-fact predicates. `secrets` names secret uses and the
+specific command, tool, and network reach that receive each secret. It never
+contains a secret value. `needs` names other prerequisites as typed entries.
+The four entry kinds are a program name, a repository address with its full
+commit, an address the target must reach, or a secret use. Consumers resolve
+these declarations before invoking a target and must not infer them from the
+target's command text.
+
 The top-level `sources` list names source checkouts that a target consumes. Each
 entry has an `id`, a repository address, a repository `role`, and a
 `pathVariable`. The lock chooses the immutable commit for the matching pick.
