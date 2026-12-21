@@ -6,9 +6,9 @@
   "finishedAt": "2026-01-01T00:00:01.000Z",
   "compositionId": "fixture-composition",
   "lockDigest": "sha256:17991575ac93eafb9431b321e9e0ceed6a949e57316decf5ad0908f586d35fe3",
-  "requestDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "requestDigest": "sha256:1ef3de55462dd0dffd3db4420a5d092bef3c21d13b7be35fde4f2d8e017f16c4",
   "tool": {
-    "repository": "Bitspark/bitagent-composition",
+    "repository": "example.invalid/contract-tool",
     "commit": "ffffffffffffffffffffffffffffffffffffffff",
     "version": "0.2.0"
   },

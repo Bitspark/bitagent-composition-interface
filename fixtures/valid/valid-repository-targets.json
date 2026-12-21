@@ -1,6 +1,13 @@
 {
   "form": "bitspark.repository-targets/v1",
-  "sources": [],
+  "sources": [
+    {
+      "id": "interface",
+      "repository": "https://example.invalid/interface",
+      "role": "interface",
+      "pathVariable": "EXAMPLE_INTERFACE_DIR"
+    }
+  ],
   "targets": {
     "test": {
       "purpose": "test",
