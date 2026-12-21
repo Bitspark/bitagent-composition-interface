@@ -1,6 +1,7 @@
 {
   "form": "bitspark.bundle-kind-contract/1",
   "kind": "bitspark.repository.bundle/1",
+  "materializedSlots": "transform",
   "logical": {
     "unknownPorts": "reject",
     "ports": {

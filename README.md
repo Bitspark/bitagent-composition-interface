@@ -46,7 +46,9 @@ cycle semantics.
 `bitspark.bundle-kind-contract/1` describes the registered kind's logical and
 materialized phases. It keeps port cardinality, ordering, identity, expected
 child kinds, unknown-port handling, and slot-name normalization in a versioned
-data contract without placing runtime contexts or host paths on the wire.
+data contract without placing runtime contexts or host paths on the wire. Its
+optional `materializedSlots` field states whether composition preserves the
+child graph or transforms it under the materialized phase contract.
 
 ## Ownership and use
 

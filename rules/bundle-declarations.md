@@ -41,6 +41,7 @@ The phase-specific SPI is:
 type DataPackContract = {
   form: 'bitspark.bundle-kind-contract/1';
   kind: string;
+  materializedSlots?: 'preserve' | 'transform';
   logical: PhaseContract;
   materialized: PhaseContract;
 };
@@ -94,9 +95,12 @@ type DataPackCodec<ComposeContext, DecomposeContext = ComposeContext> = {
 
 The logical and materialized phases may use different port contracts. This
 allows a compiler or archive provider to transform a child graph while still
-requiring every returned slot to satisfy the materialized contract. A provider
-that must preserve provenance edges can state that as its own materialized
-contract rule rather than imposing it on every kind.
+requiring every returned slot to satisfy the materialized contract. The
+optional `materializedSlots` declaration makes that choice explicit. `preserve`
+requires the recursive child slots to survive composition. `transform` permits
+the materialized contract to define a different slot graph. A provider that
+must preserve provenance edges can choose `preserve` without imposing it on
+every kind.
 
 Contexts are per-kind capabilities. The registry may supply different context
 types to parent and child kinds. A context may be nested to a relative scope,
