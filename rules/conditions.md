@@ -10,3 +10,7 @@ implementation of this contract and may depend on this repository. A form does
 not name a specific implementation, family, or consumer. A document does not
 carry the path, work folder, environment, machine, or executor of one run in a
 checksum.
+
+A repository target may be a composed target with `children`, an executable
+target with `commands`, or both. A target must provide at least one of those
+two execution descriptions.
