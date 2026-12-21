@@ -1,9 +1,12 @@
 # Contract rules
 
-All contract documents are JSON objects with a versioned `form` value. Unknown
-fields and duplicate object keys are refused. A contract version owns its field
-names and meanings. Tools may implement the contract, but the schemas and rules
-live only in this repository.
+Versioned contract forms are JSON objects with a `form` value. The recursive
+data-pack declaration is a deliberate exception. It is the agnostic input
+shape `{ kind, facts, slots }`, and its versioned `kind` identifies the
+implementation contract. Unknown fields and duplicate object keys are refused
+for both shapes. A contract version owns its field names and meanings. Tools
+may implement the contract, but the schemas and rules live only in this
+repository.
 
 A digest is `sha256:` followed by 64 lower-case hexadecimal digits. It is the
 SHA-256 digest of canonical JSON. Canonical JSON sorts object keys by Unicode
