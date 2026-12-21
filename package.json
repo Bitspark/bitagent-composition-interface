@@ -1,0 +1,14 @@
+{
+  "name": "@bitspark/bitagent-composition-interface",
+  "version": "0.1.0",
+  "description": "Versioned, family-neutral composition contracts and fixtures.",
+  "private": false,
+  "type": "module",
+  "exports": {
+    "./forms/*": "./forms/*",
+    "./fixtures/valid/*": "./fixtures/valid/*",
+    "./fixtures/invalid/*": "./fixtures/invalid/*",
+    "./rules/*": "./rules/*"
+  },
+  "files": ["forms", "fixtures", "rules", "repository-role.json", ".bitagent/targets.json", "README.md"]
+}

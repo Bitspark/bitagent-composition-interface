@@ -1,0 +1,41 @@
+# bitagent-composition-interface
+
+This repository is the single agnostic home for the versioned contracts used by
+composition, bundle verification, repository declarations, and runner
+materialization. It contains data only. Schemas, fixtures, and rules live here.
+The composition tool, provider runtime, runner, and SQL lab repositories may
+implement or consume these forms, but this repository depends on none of them.
+
+## Forms
+
+- `bitagent.composition.lock/1`
+- `bitagent.composition.bundle-request/1`
+- `bitagent.composition.bundle/1`
+- `bitagent.composition.bundle-result/1`
+- `bitagent.composition.audit-report/1`
+- `bitagent.composition.sources/1`
+- `bitagent.composition.verified-bundle/1`
+- `bitspark.repository-role/v1`
+- `bitspark.repository-targets/v1`
+- `bitspark.machine-facts/v1`
+
+The five original composition forms retain their canonical field meanings and
+checksums when they move here. Their schemas are in `forms/`. Consumers prove
+their implementations against the fixtures under `fixtures/`.
+
+## Ownership and use
+
+The interface definition is the schema and fixture data in this repository.
+`bitagent-composition` implements validation and planning. The provider runtime
+implements the verified-bundle opener boundary. The generic runner supplies
+folders and machine facts. SQL lab repositories supply their own role and
+targets declarations.
+
+No form here names a specific SQL lab, runner, provider, or product. Repository
+role documents necessarily name the interfaces a repository serves or uses.
+
+## Local inspection
+
+The repository intentionally has no build or install step. A consumer should
+validate `fixtures/valid/` and reject the cases described by `fixtures/expect.json`
+using the schemas in `forms/`.

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bitspark/bitagent-composition-interface/blob/main/forms/repository-role.schema.json",
+  "title": "Bitspark repository role v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "role", "serves", "uses"],
+  "properties": {
+    "schema": { "const": "bitspark.repository-role/v1" },
+    "role": { "enum": ["interface", "implementation", "harness", "compositions", "tool", "product"] },
+    "serves": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "uses": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+  }
+}

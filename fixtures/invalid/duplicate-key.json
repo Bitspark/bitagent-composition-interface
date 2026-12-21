@@ -1,0 +1,9 @@
+{
+  "form": "bitagent.composition.lock/1",
+  "compositionId": "fixture-composition",
+  "family": "fixture",
+  "product": "fixture-product",
+  "picks": [
+    { "id": "fixture-interface", "id": "duplicate", "role": "fixture-interface", "kind": "interface", "version": "1.0.0", "exclusive": true, "source": { "type": "git", "repository": "Bitspark/fixture-interface", "url": "https://github.com/Bitspark/fixture-interface.git", "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" } }
+  ]
+}

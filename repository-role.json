@@ -1,0 +1,6 @@
+{
+  "schema": "bitspark.repository-role/v1",
+  "role": "interface",
+  "serves": ["bitagent-composition-interface"],
+  "uses": []
+}

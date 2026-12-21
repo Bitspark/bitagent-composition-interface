@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bitspark/bitagent-composition-interface/blob/main/forms/verified-bundle.schema.json",
+  "title": "Bitagent composition verified bundle v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["form", "bundleId", "bundleDigest", "lockDigest", "manifestDigest", "entrypoints"],
+  "properties": {
+    "form": { "const": "bitagent.composition.verified-bundle/1" },
+    "bundleId": { "type": "string", "minLength": 1 },
+    "bundleDigest": { "$ref": "#/$defs/digest" },
+    "lockDigest": { "$ref": "#/$defs/digest" },
+    "manifestDigest": { "$ref": "#/$defs/digest" },
+    "entrypoints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entrypoint" }
+    }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "safePath": { "type": "string", "minLength": 1, "pattern": "^(?![/\\\\])(?!.*(?:^|[/\\\\])\\.\\.(?:[/\\\\]|$)).+$" },
+    "entrypoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "path", "component"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "path": { "$ref": "#/$defs/safePath" },
+        "component": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

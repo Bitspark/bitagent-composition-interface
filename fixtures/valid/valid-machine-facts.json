@@ -1,0 +1,12 @@
+{
+  "form": "bitspark.machine-facts/v1",
+  "facts": [
+    { "name": "os", "meaning": "Operating-system identifier.", "readAs": "text" },
+    { "name": "architecture", "meaning": "Machine architecture identifier.", "readAs": "text" },
+    { "name": "node", "meaning": "Node.js runtime version.", "readAs": "dot-separated numeric version" },
+    { "name": "npm", "meaning": "npm version.", "readAs": "dot-separated numeric version" },
+    { "name": "git", "meaning": "Git version.", "readAs": "dot-separated numeric version" },
+    { "name": "executor", "meaning": "Executor kind.", "readAs": "text" },
+    { "name": "machine", "meaning": "Machine identity.", "readAs": "text" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "form": "bitagent.composition.sources/1",
+  "lockDigest": "sha256:17991575ac93eafb9431b321e9e0ceed6a949e57316decf5ad0908f586d35fe3",
+  "sources": [
+    { "pickId": "fixture-interface", "root": "/work/fixture-interface" },
+    { "pickId": "fixture-implementation", "root": "/work/fixture-implementation" },
+    { "pickId": "fixture-harness", "root": "/work/fixture-harness" }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bitspark/bitagent-composition-interface/blob/main/forms/sources.schema.json",
+  "title": "Bitagent composition sources v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["form", "lockDigest", "sources"],
+  "properties": {
+    "form": { "const": "bitagent.composition.sources/1" },
+    "lockDigest": { "$ref": "#/$defs/digest" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/source" }
+    }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pickId", "root"],
+      "properties": {
+        "pickId": { "type": "string", "minLength": 1 },
+        "root": { "type": "string", "minLength": 1, "pattern": "^(?:[A-Za-z]:[\\\\/]|/).+" }
+      }
+    }
+  }
+}

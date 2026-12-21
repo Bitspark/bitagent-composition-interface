@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bitspark/bitagent-composition-interface/blob/main/forms/machine-facts.schema.json",
+  "title": "Bitspark machine facts registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["form", "facts"],
+  "properties": {
+    "form": { "const": "bitspark.machine-facts/v1" },
+    "facts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/fact" },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "meaning", "readAs"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "meaning": { "type": "string", "minLength": 1 },
+        "readAs": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

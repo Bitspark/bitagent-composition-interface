@@ -1,0 +1,8 @@
+{
+  "invalid/duplicate-key.json": { "code": "duplicate_key" },
+  "invalid/unknown-field.json": { "code": "unknown_field" },
+  "invalid/uppercase-digest.json": { "code": "digest_invalid" },
+  "invalid/dependency-cycle.json": { "code": "dependency_cycle" },
+  "invalid/missing-dependency.json": { "code": "dependency_missing" },
+  "invalid/interface-claim-mismatch.json": { "code": "interface_requirement_unsatisfied" }
+}
