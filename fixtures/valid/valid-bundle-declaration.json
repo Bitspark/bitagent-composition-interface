@@ -1,24 +1,21 @@
 {
-  "form": "bitspark.bundle-declaration/v1",
   "kind": "bitspark.application/1",
   "facts": [
-    { "name": "repository", "value": "Bitspark/example" },
-    { "name": "commit", "value": "0123456789abcdef0123456789abcdef01234567" }
+    ["repository", "Bitspark/example"],
+    ["commit", "0123456789abcdef0123456789abcdef01234567"]
   ],
   "slots": {
     "runtime": {
-      "form": "bitspark.bundle-declaration/v1",
       "kind": "bitspark.node-package/1",
       "facts": [
-        { "name": "profile", "value": "production" }
+        ["profile", "production"]
       ],
       "slots": {
         "dependency": {
-          "form": "bitspark.bundle-declaration/v1",
           "kind": "bitspark.node-dependency/1",
           "facts": [
-            { "name": "name", "value": "fixture-dependency" },
-            { "name": "version", "value": "1.0.0" }
+            ["name", "fixture-dependency"],
+            ["version", "1.0.0"]
           ],
           "slots": {}
         }

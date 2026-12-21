@@ -21,7 +21,6 @@ reachable addresses, or secret uses. Secret values never appear in this form.
 - `bitagent.composition.audit-report/1`
 - `bitagent.composition.sources/1`
 - `bitagent.composition.verified-bundle/1`
-- `bitspark.bundle-declaration/v1`
 - `bitspark.repository-role/v1`
 - `bitspark.repository-targets/v1`
 - `bitspark.machine-facts/v1`
@@ -31,11 +30,11 @@ The five original composition forms retain their canonical field meanings and
 checksums when they move here. Their schemas are in `forms/`. Consumers prove
 their implementations against the fixtures under `fixtures/`.
 
-`bitspark.bundle-declaration/v1` is the recursive registry input. Each
-declaration contains a versioned `kind`, a set of named `facts`, and named
-`slots` whose values are declarations of the same form. A registry resolves
-slots recursively, then invokes the implementation registered for the kind
-with the facts and materialized slot directories. See
+The recursive declaration is the registry input. Each declaration contains a
+versioned `kind`, a set of named fact tuples, and named `slots` whose values are
+declarations of the same shape. A registry resolves slots recursively, then
+invokes the implementation registered for the kind with the facts and
+materialized slot directories. See
 `rules/bundle-declarations.md` for recipe addressing and cycle semantics.
 
 ## Ownership and use
