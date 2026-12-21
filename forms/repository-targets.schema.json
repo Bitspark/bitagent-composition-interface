@@ -22,7 +22,7 @@
       "properties": {
         "id": { "type": "string", "minLength": 1 },
         "repository": { "type": "string", "minLength": 1 },
-        "role": { "enum": ["interface", "implementation", "harness", "compositions", "tool", "product"] },
+        "role": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$" },
         "pathVariable": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" }
       }
     },

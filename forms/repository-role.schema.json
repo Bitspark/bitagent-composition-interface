@@ -7,7 +7,7 @@
   "required": ["schema", "role", "serves", "uses"],
   "properties": {
     "schema": { "const": "bitspark.repository-role/v1" },
-    "role": { "enum": ["interface", "implementation", "harness", "compositions", "tool", "product"] },
+    "role": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$" },
     "serves": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
     "uses": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
   }
