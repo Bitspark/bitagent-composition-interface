@@ -53,14 +53,22 @@ and must not leak an unscoped host handle.
 For filesystem-backed composition, a kind may supply this capability type:
 
 ```ts
+type MaterializedPackHandle = {
+  readonly kind: string;
+  readonly facts: readonly BundleFact[];
+};
+
 type PackFileOperations = {
   mkdir(path?: string): Promise<void>;
   writeFile(path: string, bytes: Uint8Array): Promise<void>;
   readFile(path: string): Promise<Uint8Array>;
   list(path?: string): Promise<readonly PackEntry[]>;
-  copy(pack: DataPack, path?: string): Promise<void>;
+  copy(pack: MaterializedPackHandle, path?: string): Promise<void>;
 };
 ```
+
+The handle identifies an already composed child. Its physical location remains
+inside registry-owned state and is unavailable to the kind as a host path.
 
 Other kinds may supply Git, archive, process, network, package, or database
 capabilities through the same generic context mechanism. Capabilities that
