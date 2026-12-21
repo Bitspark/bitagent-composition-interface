@@ -15,6 +15,7 @@
   "files": [],
   "entrypoints": [],
   "reproducibility": {
+    "mode": "host-runtime",
     "deterministicArchive": true,
     "sourceDateEpoch": 0,
     "environmentPinned": false,
