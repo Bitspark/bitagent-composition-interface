@@ -30,6 +30,12 @@ The five original composition forms retain their canonical field meanings and
 checksums when they move here. Their schemas are in `forms/`. Consumers prove
 their implementations against the fixtures under `fixtures/`.
 
+A lock pick with `kind: "composition"` is the nested-composition contract. It
+must select an artifact source and carry the child composition, bundle, lock,
+manifest and entrypoint identities. A bundle manifest and verified-bundle proof
+carry the corresponding child root and identity so a parent can expose a child
+entrypoint without taking ownership of the child's implementation.
+
 ## Ownership and use
 
 The interface definition is the schema and fixture data in this repository.
