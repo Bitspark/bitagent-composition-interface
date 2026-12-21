@@ -6,9 +6,31 @@ of named `facts`, and a map of named `slots`. Each slot contains another
 declaration with the same form.
 
 The registry owns dispatch by `kind`. A registered implementation owns the
-meaning and validation of its facts. The generic registry materializes every
-slot first and invokes the implementation with the facts and the resulting
-slot directories.
+meaning and validation of its declaration facts. The generic registry
+materializes every slot first and invokes the implementation with the facts and
+the resulting slot handles.
+
+The implementation SPI is:
+
+```ts
+type Bundle = {
+  path: string;
+  facts: readonly BundleFact[];
+};
+
+type BundleMaterializer = {
+  materialize(
+    facts: readonly BundleFact[],
+    slots: Readonly<Record<string, Bundle>>,
+  ): Bundle | Promise<Bundle>;
+};
+```
+
+The returned path is session-local. Returned materialization facts describe the
+produced directory and are available to the parent through its slot handle.
+Neither returned field participates in the recipe address. A generic context is
+not part of this SPI. Capabilities that affect output must be represented by
+declaration facts or slots so the recipe address remains complete.
 
 Facts are a set of named statements. Consumers must reject duplicate statement
 names and canonicalize statement order before calculating a recipe address.
