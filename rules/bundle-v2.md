@@ -13,7 +13,19 @@ string kind field, so extension-owned file kinds remain intact.
 The manifest may carry an ordered `steps` array. Each step has a consumer-owned
 name and the registered kind that performed it. The kind identity must also be
 present in the manifest `kinds` array. Array order is the execution order, and
-step names are unique within one manifest.
+step names are unique within one manifest. A step may carry evidence with a
+credential status of `used`, `not-used`, or `unknown`, and an address status of
+`known` or `unknown`; credential values are never represented.
+
+Every runtime file carries an `origin`. A committed origin names its pick,
+full commit, and blob digest. A step origin names the registered step and kind
+that produced it. Installed packages are listed with address, name, version,
+integrity, and the archive-relative files they own.
+
+The archive envelope carries an explicit entry policy. The payload prefix is
+`bundle/`, and the declaration, manifest, and archive metadata entries are the
+only entries outside that prefix. Readers reject any entry that is outside the
+declared policy.
 
 The registration `digest` is metadata supplied by the producer. The generic
 wire contract validates its `sha256:` shape and carries it into identity, but
@@ -32,3 +44,7 @@ meaning of its facts and the capability interface it requires.
 The lock and manifest schemas cannot express cross-field relations such as the
 root digest matching a declaration or the manifest kind set matching the lock.
 Consumers must enforce those relations before accepting a bundle.
+
+Runtime refusals preserve a registered kind's own error code and details when
+they cross the registry boundary. The registry may add recursive path context,
+but it does not replace a kind refusal with a generic materialization code.

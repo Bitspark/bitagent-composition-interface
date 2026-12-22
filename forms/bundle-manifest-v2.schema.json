@@ -23,6 +23,11 @@
           "items": { "$ref": "#/$defs/file" },
           "uniqueItems": true
         },
+        "packages": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/package" },
+          "uniqueItems": true
+        },
         "entrypoints": {
           "type": "array",
           "items": { "$ref": "#/$defs/entrypoint" },
@@ -72,12 +77,13 @@
     "file": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["path", "size", "sha256", "kind", "type", "executable"],
+      "required": ["path", "size", "sha256", "kind", "origin", "type", "executable"],
       "properties": {
         "path": { "$ref": "#/$defs/safePath" },
         "size": { "type": "integer", "minimum": 0 },
         "sha256": { "$ref": "#/$defs/digest" },
         "kind": { "type": "string", "minLength": 1 },
+        "origin": { "$ref": "#/$defs/origin" },
         "type": { "enum": ["file", "symlink"] },
         "executable": { "type": "boolean" },
         "target": { "$ref": "#/$defs/safePath" }
@@ -92,6 +98,40 @@
           "then": { "not": { "required": ["target"] } }
         }
       ]
+    },
+    "origin": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "pick", "commit", "blob"],
+          "properties": {
+            "type": { "const": "committed" },
+            "pick": { "type": "string", "minLength": 1 },
+            "commit": { "type": "string", "pattern": "^[0-9a-f]{40,64}$" },
+            "blob": { "$ref": "#/$defs/digest" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "name", "kind"],
+          "properties": {
+            "type": { "const": "step" },
+            "name": { "type": "string", "minLength": 1 },
+            "kind": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "package": {
+      "type": "object", "additionalProperties": false,
+      "required": ["address", "name", "version", "integrity", "files"],
+      "properties": {
+        "address": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "integrity": { "type": "string", "minLength": 1 },
+        "files": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/safePath" }, "uniqueItems": true }
+      }
     },
     "entrypoint": {
       "type": "object",
@@ -121,7 +161,23 @@
       "required": ["name", "kind"],
       "properties": {
         "name": { "type": "string", "minLength": 1 },
-        "kind": { "type": "string", "minLength": 1 }
+        "kind": { "type": "string", "minLength": 1 },
+        "evidence": { "$ref": "#/$defs/stepEvidence" }
+      }
+    },
+    "stepEvidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["credential", "addresses"],
+      "properties": {
+        "credential": { "enum": ["used", "not-used", "unknown"] },
+        "addresses": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "values"],
+          "properties": {
+            "status": { "enum": ["known", "unknown"] },
+            "values": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+          }
+        }
       }
     }
   }

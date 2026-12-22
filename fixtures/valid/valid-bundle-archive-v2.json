@@ -1,0 +1,28 @@
+{
+  "form": "bitspark.bundle-archive/2",
+  "format": "zip",
+  "declaration": "bundle-declaration.json",
+  "manifest": "bundle-manifest.json",
+  "root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "lockDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "files": [{
+    "path": "bin/run.sh",
+    "size": 1,
+    "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "kind": "bitspark.file/2",
+    "producer": { "kind": "bitspark.file/2", "path": [] },
+    "origin": {
+      "type": "committed",
+      "pick": "app",
+      "commit": "0000000000000000000000000000000000000000",
+      "blob": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "type": "file",
+    "executable": true
+  }],
+  "entryPolicy": {
+    "payloadPrefix": "bundle/",
+    "outsideManifest": ["bundle-archive.json", "bundle-declaration.json", "bundle-manifest.json"]
+  },
+  "policy": { "compression": "store", "deterministic": true, "sourceDateEpoch": 0 }
+}
