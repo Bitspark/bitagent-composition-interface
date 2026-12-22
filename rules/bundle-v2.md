@@ -10,6 +10,10 @@ lock records the root recipe digest and the ordered set of kind identities. The
 manifest repeats those identities so an archive consumer can verify the kind
 set without loading producer implementations. File entries carry an open
 string kind field, so extension-owned file kinds remain intact.
+The manifest may carry an ordered `steps` array. Each step has a consumer-owned
+name and the registered kind that performed it. The kind identity must also be
+present in the manifest `kinds` array. Array order is the execution order, and
+step names are unique within one manifest.
 
 The schemas are deliberately data-only. They do not describe a runtime context,
 filesystem handle, provider object, or executable implementation. The generic
