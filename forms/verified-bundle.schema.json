@@ -4,30 +4,243 @@
   "title": "Bitagent composition verified bundle v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["form", "bundleId", "bundleDigest", "lockDigest", "manifestDigest", "entrypoints"],
+  "required": [
+    "form",
+    "bundleId",
+    "bundleDigest",
+    "lockDigest",
+    "manifestDigest",
+    "entrypoints"
+  ],
   "properties": {
-    "form": { "const": "bitagent.composition.verified-bundle/1" },
-    "bundleId": { "type": "string", "minLength": 1 },
-    "bundleDigest": { "$ref": "#/$defs/digest" },
-    "lockDigest": { "$ref": "#/$defs/digest" },
-    "manifestDigest": { "$ref": "#/$defs/digest" },
+    "form": {
+      "const": "bitagent.composition.verified-bundle/1"
+    },
+    "bundleId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bundleDigest": {
+      "$ref": "#/$defs/digest"
+    },
+    "lockDigest": {
+      "$ref": "#/$defs/digest"
+    },
+    "manifestDigest": {
+      "$ref": "#/$defs/digest"
+    },
     "entrypoints": {
       "type": "array",
-      "items": { "$ref": "#/$defs/entrypoint" }
+      "items": {
+        "$ref": "#/$defs/entrypoint"
+      }
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/command"
+      }
+    },
+    "requirements": {
+      "$ref": "#/$defs/requirements"
     }
   },
   "$defs": {
-    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
-    "safePath": { "type": "string", "minLength": 1, "pattern": "^(?![/\\\\])(?!.*(?:^|[/\\\\])\\.\\.(?:[/\\\\]|$)).+$" },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "safePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![/\\\\])(?!.*(?:^|[/\\\\])\\.\\.(?:[/\\\\]|$)).+$"
+    },
+    "factRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "atLeast": {
+          "type": "string",
+          "pattern": "^\\d+(?:\\.\\d+)*$"
+        },
+        "equals": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "atLeast"
+          ],
+          "not": {
+            "required": [
+              "equals"
+            ]
+          }
+        },
+        {
+          "required": [
+            "equals"
+          ],
+          "not": {
+            "required": [
+              "atLeast"
+            ]
+          }
+        }
+      ]
+    },
+    "need": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "program"
+          ],
+          "properties": {
+            "program": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "commit"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "minLength": 1
+            },
+            "commit": {
+              "$ref": "#/$defs/sha1"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "address"
+          ],
+          "properties": {
+            "address": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "secret"
+          ],
+          "properties": {
+            "secret": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/factRequirement"
+          }
+        },
+        "needs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/need"
+          }
+        }
+      }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "target",
+        "component",
+        "cwd",
+        "argv",
+        "requires"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cwd": {
+          "type": "string",
+          "minLength": 1
+        },
+        "argv": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "requires": {
+          "$ref": "#/$defs/requirements"
+        }
+      }
+    },
     "entrypoint": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "path", "component"],
+      "required": [
+        "name",
+        "path",
+        "component"
+      ],
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "path": { "$ref": "#/$defs/safePath" },
-        "component": { "type": "string", "minLength": 1 }
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "$ref": "#/$defs/safePath"
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1
+        }
       }
+    },
+    "sha1": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
     }
   }
 }

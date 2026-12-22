@@ -48,7 +48,7 @@
         "source": { "oneOf": [{ "$ref": "#/$defs/gitSource" }, { "$ref": "#/$defs/artifactSource" }] },
         "fulfils": { "type": "array", "items": { "$ref": "#/$defs/interfaceRequirement" }, "uniqueItems": true },
         "dependsOn": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
-        "buildProfile": { "type": "string", "minLength": 1 },
+        "buildProfile": { "type": "string", "minLength": 1 }, "runProfile": { "type": "string", "minLength": 1 }, "runOutput": { "type": "string", "minLength": 1 },
         "outputs": { "type": "array", "items": { "$ref": "#/$defs/output" }, "uniqueItems": true }
       }
     },
