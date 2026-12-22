@@ -5,6 +5,7 @@
     "compositionId": "fixture-composition",
     "family": "fixture",
     "product": "fixture-product",
+    "title": "Fixture composition",
     "profile": "default",
     "picks": [
       {

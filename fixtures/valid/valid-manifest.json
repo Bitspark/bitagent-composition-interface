@@ -4,6 +4,7 @@
   "compositionId": "fixture-composition",
   "family": "fixture",
   "product": "fixture-product",
+  "title": "Fixture composition",
   "lockDigest": "sha256:17991575ac93eafb9431b321e9e0ceed6a949e57316decf5ad0908f586d35fe3",
   "tool": {
     "repository": "example.invalid/contract-tool",

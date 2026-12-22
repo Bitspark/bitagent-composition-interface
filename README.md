@@ -1,5 +1,9 @@
 # bitagent-composition-interface
 
+Composition locks may carry an optional human-readable `title`. A bundle
+manifest propagates that title for readers without changing the stable
+composition identifier or the lock's machine identity fields.
+
 This repository is the single agnostic home for the versioned contracts used by
 composition, bundle verification, repository declarations, and runner
 materialization. It contains data only. Schemas, fixtures, and rules live here.

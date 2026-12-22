@@ -6,7 +6,7 @@
   "required": ["form", "bundleId", "compositionId", "family", "product", "lockDigest", "tool", "mode", "components", "files", "entrypoints", "reproducibility"],
   "properties": {
     "form": { "const": "bitagent.composition.bundle/1" }, "bundleId": { "type": "string", "minLength": 1 }, "compositionId": { "type": "string", "minLength": 1 },
-    "family": { "type": "string", "minLength": 1 }, "product": { "type": "string", "minLength": 1 }, "lockDigest": { "$ref": "#/$defs/digest" },
+    "family": { "type": "string", "minLength": 1 }, "product": { "type": "string", "minLength": 1 }, "title": { "type": "string", "minLength": 1 }, "lockDigest": { "$ref": "#/$defs/digest" },
     "tool": { "$ref": "#/$defs/tool" }, "mode": { "enum": ["runtime", "source", "runtime-and-source"] }, "components": { "type": "array", "items": { "$ref": "#/$defs/component" } },
     "files": { "type": "array", "items": { "$ref": "#/$defs/file" } }, "entrypoints": { "type": "array", "items": { "$ref": "#/$defs/entrypoint" } }, "commands": { "type": "array", "items": { "$ref": "#/$defs/command" } }, "requirements": { "$ref": "#/$defs/requirements" },
     "reproducibility": { "$ref": "#/$defs/reproducibility" }
