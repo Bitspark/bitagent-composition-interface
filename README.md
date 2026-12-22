@@ -41,6 +41,12 @@ When requested, a bundle may preserve deterministic test-run output as files wit
 - `bitspark.bundle-kind-registration/2`
 - `bitspark.bundle-lock/2`
 - `bitspark.bundle-manifest/2`
+- `bitspark.bundle-archive/2`
+- `bitspark.bundle-declaration/2`
+- `bitspark.bundle-materialized/2`
+- `bitspark.bundle-kind-registration/2`
+- `bitspark.bundle-lock/2`
+- `bitspark.bundle-manifest/2`
 
 The five original composition forms retain their canonical field meanings and
 checksums when they move here. Their schemas are in `forms/`. Consumers prove

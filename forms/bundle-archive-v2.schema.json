@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bitspark/bitagent-composition-interface/blob/main/forms/bundle-archive-v2.schema.json",
+  "title": "Bitspark registered-kind bundle archive v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["form", "format", "declaration", "manifest", "root", "lockDigest", "files", "policy"],
+  "properties": {
+    "form": { "const": "bitspark.bundle-archive/2" },
+    "format": { "const": "zip" },
+    "declaration": { "const": "bundle-declaration.json" },
+    "manifest": { "const": "bundle-manifest.json" },
+    "root": { "$ref": "#/$defs/digest" },
+    "lockDigest": { "$ref": "#/$defs/digest" },
+    "files": { "type": "array", "items": { "$ref": "#/$defs/file" }, "uniqueItems": true },
+    "policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["compression", "deterministic", "sourceDateEpoch"],
+      "properties": { "compression": { "const": "store" }, "deterministic": { "const": true }, "sourceDateEpoch": { "type": "number" } }
+    }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "path": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//).+$" },
+    "file": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "size", "sha256", "kind", "type", "executable"],
+      "properties": {
+        "path": { "$ref": "#/$defs/path" }, "size": { "type": "integer", "minimum": 0 }, "sha256": { "$ref": "#/$defs/digest" },
+        "kind": { "type": "string", "minLength": 1 }, "type": { "enum": ["file", "symlink"] }, "executable": { "type": "boolean" }, "target": { "$ref": "#/$defs/path" }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "symlink" } }, "required": ["type"] }, "then": { "required": ["target"] } },
+        { "if": { "properties": { "type": { "const": "file" } }, "required": ["type"] }, "then": { "not": { "required": ["target"] } } }
+      ]
+    }
+  }
+}
