@@ -24,7 +24,7 @@
     },
     "file": {
       "type": "object", "additionalProperties": false, "required": ["path", "size", "sha256", "kind", "executable"],
-      "properties": { "path": { "type": "string", "minLength": 1 }, "size": { "type": "integer", "minimum": 0 }, "sha256": { "$ref": "#/$defs/digest" }, "component": { "type": "string", "minLength": 1 }, "kind": { "enum": ["runtime", "source", "input", "metadata", "evidence", "manifest"] }, "type": { "enum": ["file", "symlink"] }, "executable": { "type": "boolean" }, "target": { "type": "string", "minLength": 1, "pattern": "^(?![/\\\\])(?!(?:[A-Za-z]:)).+$" } },
+      "properties": { "path": { "type": "string", "minLength": 1 }, "size": { "type": "integer", "minimum": 0 }, "sha256": { "$ref": "#/$defs/digest" }, "component": { "type": "string", "minLength": 1 }, "kind": { "enum": ["runtime", "source", "input", "metadata", "evidence", "test-report", "manifest"] }, "type": { "enum": ["file", "symlink"] }, "executable": { "type": "boolean" }, "target": { "type": "string", "minLength": 1, "pattern": "^(?![/\\\\])(?!(?:[A-Za-z]:)).+$" } },
       "allOf": [
         { "if": { "required": ["type"], "properties": { "type": { "const": "symlink" } } }, "then": { "required": ["target"] } },
         { "if": { "required": ["target"] }, "then": { "properties": { "type": { "const": "symlink" } } } }
