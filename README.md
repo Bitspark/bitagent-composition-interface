@@ -17,6 +17,7 @@ and network reach), and typed needs for programs, pinned repositories,
 reachable addresses, or secret uses. Secret values never appear in this form. A lock pick may select a consumer target with `runProfile` and a runtime output with `runOutput`; these are separate from the build lifecycle's `buildProfile`. The resulting bundle manifest may carry platform-resolved, shell-free `commands` with an archive-relative `cwd`, plus `requirements` copied from the selected target's declared facts and typed needs. Consumers enforce any post-extraction network boundary themselves.
 Every manifest `files` entry also carries a required boolean `executable` field. Consumers can use it to restore or verify execution mode after extraction, independently of ZIP metadata.
 Manifest components may carry `subdirectory` when a Git pick represents one repository folder. External lock inputs use the `input` file kind and have no component commit identity.
+When requested, a bundle may preserve deterministic test-run output as files with the `test-report` manifest kind.
 
 ## Forms
 
