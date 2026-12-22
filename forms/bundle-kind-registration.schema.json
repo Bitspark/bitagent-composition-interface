@@ -9,7 +9,7 @@
     "form": { "const": "bitspark.bundle-kind-registration/2" },
     "name": { "$ref": "#/$defs/name" },
     "version": { "$ref": "#/$defs/version" },
-    "digest": { "$ref": "#/$defs/digest" },
+    "digest": { "$ref": "#/$defs/digest", "description": "Producer-supplied implementation identity claim. Consumers may verify it against independently trusted artifact metadata." },
     "contract": { "$ref": "#/$defs/interface" },
     "capabilities": { "type": "array", "items": { "$ref": "#/$defs/interface" }, "uniqueItems": true }
   },
