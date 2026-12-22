@@ -42,7 +42,8 @@
       { "type": "object", "additionalProperties": false, "required": ["secret"], "properties": { "secret": { "type": "string", "minLength": 1 } } }
     ] },
     "requirements": { "type": "object", "additionalProperties": false, "properties": { "facts": { "type": "array", "items": { "$ref": "#/$defs/factRequirement" } }, "needs": { "type": "array", "items": { "$ref": "#/$defs/need" } } } },
-    "command": { "type": "object", "additionalProperties": false, "required": ["name", "target", "component", "cwd", "argv", "requires"], "properties": { "name": { "type": "string", "minLength": 1 }, "target": { "type": "string", "minLength": 1 }, "component": { "type": "string", "minLength": 1 }, "cwd": { "type": "string", "minLength": 1 }, "argv": { "type": "array", "minItems": 1, "items": { "type": "string" } }, "requires": { "$ref": "#/$defs/requirements" } } },
+    "safePath": { "type": "string", "minLength": 1, "pattern": "^(?![/\\\\])(?!.*(?:^|[/\\\\])\\.\\.(?:[/\\\\]|$)).+$" },
+    "command": { "type": "object", "additionalProperties": false, "required": ["name", "target", "component", "cwd", "argv", "requires"], "properties": { "name": { "type": "string", "minLength": 1 }, "target": { "type": "string", "minLength": 1 }, "component": { "type": "string", "minLength": 1 }, "cwd": { "$ref": "#/$defs/safePath" }, "argv": { "type": "array", "minItems": 1, "items": { "type": "string" } }, "requires": { "$ref": "#/$defs/requirements" } } },
     "reproducibility": {
       "type": "object", "additionalProperties": false, "required": ["mode", "deterministicArchive", "sourceDateEpoch", "environmentPinned", "limitations"],
       "properties": { "mode": { "enum": ["portable-source", "host-runtime", "pinned-runtime"] }, "deterministicArchive": { "type": "boolean" }, "sourceDateEpoch": { "type": "integer", "minimum": 0 }, "environmentPinned": { "type": "boolean" }, "limitations": { "type": "array", "items": { "type": "string" } } }
