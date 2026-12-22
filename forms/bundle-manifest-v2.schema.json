@@ -20,7 +20,12 @@
         },
         "files": {
           "type": "array",
-          "items": { "$ref": "#/$defs/file" },
+          "items": { "$ref": "#/$defs/outputFile" },
+          "uniqueItems": true
+        },
+        "inputs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/inputFile" },
           "uniqueItems": true
         },
         "packages": {
@@ -77,7 +82,7 @@
     "file": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["path", "size", "sha256", "kind", "producer", "origin", "type", "executable"],
+      "required": ["path", "size", "sha256", "kind", "producer", "origin", "role", "type", "executable"],
       "properties": {
         "path": { "$ref": "#/$defs/safePath" },
         "size": { "type": "integer", "minimum": 0 },
@@ -85,6 +90,7 @@
         "kind": { "type": "string", "minLength": 1 },
         "producer": { "$ref": "#/$defs/producer" },
         "origin": { "$ref": "#/$defs/origin" },
+        "role": { "enum": ["input", "output"] },
         "type": { "enum": ["file", "symlink"] },
         "executable": { "type": "boolean" },
         "target": { "$ref": "#/$defs/safePath" }
@@ -98,6 +104,18 @@
           "if": { "properties": { "type": { "const": "file" } }, "required": ["type"] },
           "then": { "not": { "required": ["target"] } }
         }
+      ]
+    },
+    "outputFile": {
+      "allOf": [
+        { "$ref": "#/$defs/file" },
+        { "properties": { "role": { "const": "output" } } }
+      ]
+    },
+    "inputFile": {
+      "allOf": [
+        { "$ref": "#/$defs/file" },
+        { "properties": { "role": { "const": "input" } } }
       ]
     },
     "producer": {

@@ -12,12 +12,14 @@
     "manifest": { "const": "bundle-manifest.json" },
     "root": { "$ref": "#/$defs/digest" },
     "lockDigest": { "$ref": "#/$defs/digest" },
-    "files": { "type": "array", "items": { "$ref": "#/$defs/file" }, "uniqueItems": true },
+    "files": { "type": "array", "items": { "$ref": "#/$defs/outputFile" }, "uniqueItems": true },
+    "inputs": { "type": "array", "items": { "$ref": "#/$defs/inputFile" }, "uniqueItems": true },
     "entryPolicy": {
       "type": "object", "additionalProperties": false,
       "required": ["payloadPrefix", "outsideManifest"],
       "properties": {
         "payloadPrefix": { "const": "bundle/" },
+        "inputPrefix": { "const": "bundle-inputs/" },
         "outsideManifest": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
       }
     },
@@ -34,16 +36,18 @@
     "path": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//).+$" },
     "file": {
       "type": "object", "additionalProperties": false,
-      "required": ["path", "size", "sha256", "kind", "producer", "origin", "type", "executable"],
+      "required": ["path", "size", "sha256", "kind", "producer", "origin", "role", "type", "executable"],
       "properties": {
         "path": { "$ref": "#/$defs/path" }, "size": { "type": "integer", "minimum": 0 }, "sha256": { "$ref": "#/$defs/digest" },
-        "kind": { "type": "string", "minLength": 1 }, "producer": { "$ref": "#/$defs/producer" }, "origin": { "$ref": "#/$defs/origin" }, "type": { "enum": ["file", "symlink"] }, "executable": { "type": "boolean" }, "target": { "$ref": "#/$defs/path" }
+        "kind": { "type": "string", "minLength": 1 }, "producer": { "$ref": "#/$defs/producer" }, "origin": { "$ref": "#/$defs/origin" }, "role": { "enum": ["input", "output"] }, "type": { "enum": ["file", "symlink"] }, "executable": { "type": "boolean" }, "target": { "$ref": "#/$defs/path" }
       },
       "allOf": [
         { "if": { "properties": { "type": { "const": "symlink" } }, "required": ["type"] }, "then": { "required": ["target"] } },
         { "if": { "properties": { "type": { "const": "file" } }, "required": ["type"] }, "then": { "not": { "required": ["target"] } } }
       ]
     },
+    "outputFile": { "allOf": [{ "$ref": "#/$defs/file" }, { "properties": { "role": { "const": "output" } } }] },
+    "inputFile": { "allOf": [{ "$ref": "#/$defs/file" }, { "properties": { "role": { "const": "input" } } }] },
     "producer": {
       "type": "object", "additionalProperties": false,
       "required": ["kind", "path"],

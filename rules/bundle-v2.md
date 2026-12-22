@@ -23,10 +23,15 @@ that produced it. The producer field identifies the declaration kind and slot
 path that supplied the file. Installed packages are listed with address, name, version,
 integrity, and the archive-relative files they own.
 
-The archive envelope carries an explicit entry policy. The payload prefix is
-`bundle/`, and the declaration, manifest, and archive metadata entries are the
-only entries outside that prefix. Readers reject any entry that is outside the
-declared policy.
+Manifest `files` are produced outputs and carry `role: "output"`. Handed build
+inputs are carried separately in `inputs`, each with `role: "input"`, and are
+published under the archive's `bundle-inputs/` prefix. A path cannot occur in
+both sets.
+
+The archive envelope carries an explicit entry policy. Produced payloads use
+`bundle/`, handed inputs use `bundle-inputs/` when present, and the declaration,
+manifest, and archive metadata entries are the only entries outside those
+prefixes. Readers reject any entry that is outside the declared policy.
 
 The registration `digest` is metadata supplied by the producer. The generic
 wire contract validates its `sha256:` shape and carries it into identity, but
