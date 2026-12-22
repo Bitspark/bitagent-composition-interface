@@ -18,13 +18,13 @@
       "type": "object", "additionalProperties": false, "required": ["pickId", "role", "kind", "outputRoots"],
       "properties": {
         "pickId": { "type": "string", "minLength": 1 }, "role": { "type": "string", "minLength": 1 }, "kind": { "type": "string", "minLength": 1 },
-        "repository": { "type": "string", "minLength": 1 }, "commit": { "$ref": "#/$defs/sha1" }, "sourceDigest": { "$ref": "#/$defs/digest" }, "artifactDigest": { "$ref": "#/$defs/digest" },
+        "repository": { "type": "string", "minLength": 1 }, "commit": { "$ref": "#/$defs/sha1" }, "subdirectory": { "$ref": "#/$defs/safePath" }, "sourceDigest": { "$ref": "#/$defs/digest" }, "artifactDigest": { "$ref": "#/$defs/digest" },
         "buildProfile": { "type": "string", "minLength": 1 }, "outputRoots": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
       }
     },
     "file": {
       "type": "object", "additionalProperties": false, "required": ["path", "size", "sha256", "kind", "executable"],
-      "properties": { "path": { "type": "string", "minLength": 1 }, "size": { "type": "integer", "minimum": 0 }, "sha256": { "$ref": "#/$defs/digest" }, "component": { "type": "string", "minLength": 1 }, "kind": { "enum": ["runtime", "source", "metadata", "evidence", "manifest"] }, "type": { "enum": ["file", "symlink"] }, "executable": { "type": "boolean" }, "target": { "type": "string", "minLength": 1, "pattern": "^(?![/\\\\])(?!(?:[A-Za-z]:)).+$" } },
+      "properties": { "path": { "type": "string", "minLength": 1 }, "size": { "type": "integer", "minimum": 0 }, "sha256": { "$ref": "#/$defs/digest" }, "component": { "type": "string", "minLength": 1 }, "kind": { "enum": ["runtime", "source", "input", "metadata", "evidence", "manifest"] }, "type": { "enum": ["file", "symlink"] }, "executable": { "type": "boolean" }, "target": { "type": "string", "minLength": 1, "pattern": "^(?![/\\\\])(?!(?:[A-Za-z]:)).+$" } },
       "allOf": [
         { "if": { "required": ["type"], "properties": { "type": { "const": "symlink" } } }, "then": { "required": ["target"] } },
         { "if": { "required": ["target"] }, "then": { "properties": { "type": { "const": "symlink" } } } }

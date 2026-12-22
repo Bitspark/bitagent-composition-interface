@@ -12,7 +12,15 @@
   },
   "mode": "runtime-and-source",
   "components": [],
-  "files": [],
+  "files": [
+    {
+      "path": "fixture/input.txt",
+      "size": 0,
+      "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "input",
+      "executable": false
+    }
+  ],
   "entrypoints": [],
   "reproducibility": {
     "mode": "host-runtime",
