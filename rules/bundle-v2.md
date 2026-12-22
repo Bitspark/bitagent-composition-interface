@@ -19,7 +19,8 @@ credential status of `used`, `not-used`, or `unknown`, and an address status of
 
 Every runtime file carries an `origin`. A committed origin names its pick,
 full commit, and blob digest. A step origin names the registered step and kind
-that produced it. Installed packages are listed with address, name, version,
+that produced it. The producer field identifies the declaration kind and slot
+path that supplied the file. Installed packages are listed with address, name, version,
 integrity, and the archive-relative files they own.
 
 The archive envelope carries an explicit entry policy. The payload prefix is

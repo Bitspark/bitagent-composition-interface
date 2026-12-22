@@ -12,6 +12,7 @@
     "size": 1,
     "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
     "kind": "bitspark.file/2",
+    "producer": { "kind": "bitspark.file/2", "path": [] },
     "origin": {
       "type": "committed",
       "pick": "app",

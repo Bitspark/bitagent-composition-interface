@@ -77,12 +77,13 @@
     "file": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["path", "size", "sha256", "kind", "origin", "type", "executable"],
+      "required": ["path", "size", "sha256", "kind", "producer", "origin", "type", "executable"],
       "properties": {
         "path": { "$ref": "#/$defs/safePath" },
         "size": { "type": "integer", "minimum": 0 },
         "sha256": { "$ref": "#/$defs/digest" },
         "kind": { "type": "string", "minLength": 1 },
+        "producer": { "$ref": "#/$defs/producer" },
         "origin": { "$ref": "#/$defs/origin" },
         "type": { "enum": ["file", "symlink"] },
         "executable": { "type": "boolean" },
@@ -98,6 +99,14 @@
           "then": { "not": { "required": ["target"] } }
         }
       ]
+    },
+    "producer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "path"],
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "path": { "type": "array", "items": { "oneOf": [{ "type": "string", "minLength": 1 }, { "type": "integer", "minimum": 0 }] } }
+      }
     },
     "origin": {
       "oneOf": [
