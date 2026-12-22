@@ -1,0 +1,13 @@
+{
+  "form": "bitspark.bundle-materialized/2",
+  "kind": "bitspark.application/2",
+  "facts": [["name", "example"]],
+  "slots": {
+    "runtime": [{
+      "form": "bitspark.bundle-materialized/2",
+      "kind": "bitspark.file/2",
+      "facts": [["path", "app"], ["sha256", "sha256:0000000000000000000000000000000000000000000000000000000000000000"]],
+      "slots": {}
+    }]
+  }
+}

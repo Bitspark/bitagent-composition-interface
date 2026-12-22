@@ -1,0 +1,13 @@
+{
+  "form": "bitspark.bundle-declaration/2",
+  "kind": "bitspark.application/2",
+  "facts": [["name", "example"]],
+  "slots": {
+    "runtime": [{
+      "form": "bitspark.bundle-declaration/2",
+      "kind": "bitspark.file/2",
+      "facts": [["path", "app"]],
+      "slots": {}
+    }]
+  }
+}

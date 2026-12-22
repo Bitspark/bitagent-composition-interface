@@ -36,6 +36,11 @@ When requested, a bundle may preserve deterministic test-run output as files wit
 - `bitspark.bundle-materialized/1`
 - `bitspark.bundle-kind-contract/1`
 - `bitspark.bundle-archive/1`
+- `bitspark.bundle-declaration/2`
+- `bitspark.bundle-materialized/2`
+- `bitspark.bundle-kind-registration/2`
+- `bitspark.bundle-lock/2`
+- `bitspark.bundle-manifest/2`
 
 The five original composition forms retain their canonical field meanings and
 checksums when they move here. Their schemas are in `forms/`. Consumers prove
@@ -83,3 +88,5 @@ consumer validates `fixtures/valid/` and rejects the cases described by
 `fixtures/expect.json` using the schemas in `forms/`. The composition tool has
 the executable contract-fixture target because validation is an implementation
 responsibility and this repository remains data-only.
+
+Version 2 schemas are described in `rules/bundle-v2.md`. They are additive and leave the v1 forms callable for existing consumers.

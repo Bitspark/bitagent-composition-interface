@@ -1,0 +1,8 @@
+{
+  "form": "bitspark.bundle-kind-registration/2",
+  "name": "bitspark.file/2",
+  "version": "2.0.0",
+  "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "contract": { "name": "bitspark.bundle-kind-contract", "version": "1.0.0" },
+  "capabilities": []
+}
