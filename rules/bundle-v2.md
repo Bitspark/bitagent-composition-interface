@@ -49,3 +49,10 @@ Consumers must enforce those relations before accepting a bundle.
 Runtime refusals preserve a registered kind's own error code and details when
 they cross the registry boundary. The registry may add recursive path context,
 but it does not replace a kind refusal with a generic materialization code.
+
+A post-archive operation may return a registered materialized pack. The
+`bitspark.bundle-post-archive-result/2` form stores that pack beside the
+archive, with `archiveDigest` naming the exact archive bytes consumed by the
+operation and `resultDigest` carrying the registry materialized-pack identity.
+The result is a recursive `bitspark.bundle-materialized/2` value, so the
+operation can report a nested result without adding a provider-specific field.

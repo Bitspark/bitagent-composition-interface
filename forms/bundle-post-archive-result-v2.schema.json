@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bitspark/bitagent-composition-interface/blob/main/forms/bundle-post-archive-result-v2.schema.json",
+  "title": "Bitspark registered post-archive result v2",
+  "$ref": "#/$defs/envelope",
+  "$defs": {
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["form", "archiveDigest", "resultDigest", "result"],
+      "properties": {
+        "form": { "const": "bitspark.bundle-post-archive-result/2" },
+        "archiveDigest": { "$ref": "#/$defs/digest" },
+        "resultDigest": { "$ref": "#/$defs/digest" },
+        "result": { "$ref": "#/$defs/pack" }
+      }
+    },
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["form", "kind", "facts", "slots"],
+      "properties": {
+        "form": { "const": "bitspark.bundle-materialized/2" },
+        "kind": { "type": "string", "minLength": 1 },
+        "facts": { "type": "array", "items": { "$ref": "#/$defs/statement" }, "uniqueItems": true },
+        "slots": {
+          "type": "object",
+          "propertyNames": { "type": "string", "minLength": 1 },
+          "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/pack" } }
+        }
+      }
+    },
+    "statement": {
+      "type": "array",
+      "prefixItems": [{ "type": "string", "minLength": 1 }, {}],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

@@ -43,6 +43,7 @@ When requested, a bundle may preserve deterministic test-run output as files wit
 - `bitspark.bundle-lock/2`
 - `bitspark.bundle-manifest/2`
 - `bitspark.bundle-archive/2`
+- `bitspark.bundle-post-archive-result/2`
 - `bitspark.bundle-declaration/2`
 - `bitspark.bundle-materialized/2`
 - `bitspark.bundle-kind-registration/2`
