@@ -41,7 +41,7 @@
     },
     "pick": {
       "type": "object", "additionalProperties": false, "required": ["id", "role", "kind", "exclusive", "source"],
-      "allOf": [{ "if": { "properties": { "kind": { "const": "interface" } } }, "then": { "required": ["version"] } }],
+      "allOf": [{ "if": { "properties": { "kind": { "const": "interface" } } }, "then": { "required": ["version"] } }, { "if": { "required": ["runOutput"] }, "then": { "required": ["runProfile"] } }],
       "properties": {
         "id": { "type": "string", "minLength": 1 }, "role": { "type": "string", "minLength": 1 }, "version": { "type": "string", "minLength": 1 }, "exclusive": { "type": "boolean" },
         "kind": { "enum": ["interface", "implementation", "harness", "declaration", "runner", "runtime", "tool", "data", "artifact"] },
