@@ -16,5 +16,6 @@
     "executable": true
   }],
   "entrypoints": [{ "name": "run", "path": "bin/run.sh", "kind": "bitspark.file/2", "args": [] }],
-  "commands": [{ "name": "run", "argv": ["bin/run.sh"], "cwd": "bin" }]
+  "commands": [{ "name": "run", "argv": ["bin/run.sh"], "cwd": "bin" }],
+  "steps": [{ "name": "verify", "kind": "bitspark.file/2" }]
 }
