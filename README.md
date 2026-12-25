@@ -10,6 +10,12 @@ materialization. It contains data only. Schemas, fixtures, and rules live here.
 The composition tool, provider runtime, runner, and SQL lab repositories may
 implement or consume these forms, but this repository depends on none of them.
 
+**Three of these forms have their home in the package
+`@bitspark/repository-interface` now:** `bitspark.repository-targets/v1`,
+`bitspark.machine-facts/v1` and `bitspark.machine-fact-values/v1`. What stands
+there counts. The schemas, examples and rules for them here are a copy that
+stays for whoever uses it, and it doesn't change any more.
+
 Repository targets include caller argument declarations (`args` and
 `argsRequired`) and structured pre-execution requirements. The `requires`
 object can contain machine facts, secret handoffs (`use`, command index, tool,
